@@ -1,0 +1,48 @@
+{
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "sender": "GA7HKE5T7DTDVQ26NFRCFJPD2YILZY77R6GQIK4MNW3HYXJP4EHYYHCX",
+  "plan": {
+    "asset": "native",
+    "recipients": [
+      {
+        "account": "GDSXFVNEN3FNPV4FHKPFGHBO5MIPIWSYSA66I6D4NDZDEBNL7NE65QWI",
+        "label": "savings",
+        "percent_bp": 5000,
+        "stroops": 50000001
+      },
+      {
+        "account": "GDCT35CUNCQ6P6DPCMB6W3ED5CKS3N7WPU4YLTWEQUCRIUEUWJRIBQGW",
+        "label": "gas-fund",
+        "percent_bp": 3000,
+        "stroops": 30000000
+      },
+      {
+        "account": "GCLFJ63TWC56X52P3J3K5A5Y3EKFQ46T6NK4NC3KTL6MRT7PGCWRWBKF",
+        "label": "donation",
+        "percent_bp": 2000,
+        "stroops": 20000000
+      }
+    ],
+    "total_stroops": 100000001
+  },
+  "plan_hash": "169f9204136d365a30cd606fce2ffbcaaed12249dde7f84d07daa1fae0678d89",
+  "tx_hash": "882a5b3365ccfc831ff251fe3e0793c7c5b026e4119ca5f646ec0aa5ee62c6e6",
+  "ledger": 6248453,
+  "fee_charged_stroops": 300,
+  "recipient_balance_deltas_stroops": {
+    "savings": 50000001,
+    "gas-fund": 30000000,
+    "donation": 20000000
+  },
+  "sender_delta_stroops": -100000301,
+  "horizon_checks": {
+    "tx_successful": true,
+    "memo_hash_matches_plan": true,
+    "operation_count_matches": true,
+    "payments_match_plan": true,
+    "parts_sum_to_total": true
+  },
+  "journal_entry_hash": "6e489c0a3e49eba81f568c6376d01c898fab63c050f1d22f2424053113c8ef2c",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/882a5b3365ccfc831ff251fe3e0793c7c5b026e4119ca5f646ec0aa5ee62c6e6"
+}

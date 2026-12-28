@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>SplitSend — demo lokal (spike pra-jendela)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left}
+code{word-break:break-all}.warn{background:#fff3cd;padding:.6rem;border-radius:6px}</style></head>
+<body>
+<h1>SplitSend — satu pembayaran, terbelah otomatis</h1>
+<p class="warn">DEMO LOKAL / SPIKE PRA-JENDELA (13 Des 2026). Akun dan tx hash
+masih placeholder; belum ada transaksi testnet. Versi lomba dibangun di dalam
+jendela hackathon (14–29 Des 2026) dan akan membaca data testnet asli.</p>
+<p>Total masuk: <b>10,000,001 stroops (1.0000001 XLM)</b>, dibelah dalam satu
+transaksi multi-operasi Stellar:</p>
+<table><tr><th>Penerima</th><th>Persen</th><th>Stroops</th><th>XLM</th></tr>
+<tr><td>tabungan</td><td>50.00%</td><td>5,000,001</td><td>0.5000001 XLM</td></tr>
+<tr><td>modal-gas</td><td>30.00%</td><td>3,000,000</td><td>0.3 XLM</td></tr>
+<tr><td>donasi</td><td>20.00%</td><td>2,000,000</td><td>0.2 XLM</td></tr>
+<tr><td><b>Jumlah</b></td><td><b>100.00%</b></td><td><b>10,000,001</b></td>
+<td><b>1.0000001 XLM</b></td></tr></table>
+<p>Jumlah belahan tepat sama dengan total (metode largest-remainder, tanpa
+debu hilang/dobel): <b>True</b></p>
+<h2>Bukti yang bisa diverifikasi siapa pun</h2>
+<ul>
+<li>Hash rencana belah (masuk memo hash tx, 32 byte):<br><code>d59340b57fa6f2292adc2bb3f3e80ce81f66c0cbe89866b78c0705a854095c89</code></li>
+<li>Hash entri jurnal (rantai: prev | plan | tx):<br><code>b8ee094d3bb66f9ead9f4f05c0b8648ad399d62323642a6cdbc4370020147728</code></li>
+<li>Jurnal terverifikasi ulang dari rencana + tx hash: <b>True</b></li>
+</ul>
+<p>Rencana kanonis:</p><pre>{&quot;asset&quot;:&quot;native&quot;,&quot;recipients&quot;:[{&quot;account&quot;:&quot;G_PLACEHOLDER_TABUNGAN&quot;,&quot;label&quot;:&quot;tabungan&quot;,&quot;percent_bp&quot;:5000,&quot;stroops&quot;:5000001},{&quot;account&quot;:&quot;G_PLACEHOLDER_GAS&quot;,&quot;label&quot;:&quot;modal-gas&quot;,&quot;percent_bp&quot;:3000,&quot;stroops&quot;:3000000},{&quot;account&quot;:&quot;G_PLACEHOLDER_DONASI&quot;,&quot;label&quot;:&quot;donasi&quot;,&quot;percent_bp&quot;:2000,&quot;stroops&quot;:2000000}],&quot;total_stroops&quot;:10000001}</pre>
+</body></html>

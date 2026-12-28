@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SplitSend — testnet proof</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;
+padding:0 1rem;line-height:1.5;color:#1a1a2e;background:#fafaf7}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;
+padding:.45rem .6rem;text-align:left}.mono{font-family:monospace;
+font-size:.78rem;word-break:break-all}.ok{color:#0a7d2c;font-weight:700}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:1rem 1.2rem}
+</style></head><body>
+<h1>SplitSend — one payment, split atomically, with proof</h1>
+<p>One Stellar testnet transaction split
+<b>10.0000001 XLM</b> by a fixed
+percentage rule. Either every payment lands or none does. The transaction's
+memo hash binds it to the exact split plan below, and a hash-chained journal
+(1 entry) binds the plan to
+the transaction — anyone can recompute both.</p>
+<div class="card">
+<h2>Split plan</h2>
+<table><tr><th>Bucket</th><th>Share</th><th>Amount</th><th>Account</th></tr>
+<tr><td>savings</td><td>50.00%</td><td>5.0000001 XLM</td><td class='mono'>GDSXFVNEN3FNPV4FHKPFGHBO5MIPIWSYSA66I6D4NDZDEBNL7NE65QWI</td></tr>
+<tr><td>gas-fund</td><td>30.00%</td><td>3.0000000 XLM</td><td class='mono'>GDCT35CUNCQ6P6DPCMB6W3ED5CKS3N7WPU4YLTWEQUCRIUEUWJRIBQGW</td></tr>
+<tr><td>donation</td><td>20.00%</td><td>2.0000000 XLM</td><td class='mono'>GCLFJ63TWC56X52P3J3K5A5Y3EKFQ46T6NK4NC3KTL6MRT7PGCWRWBKF</td></tr></table>
+<p>Plan hash (memo hash): <span class="mono">169f9204136d365a30cd606fce2ffbcaaed12249dde7f84d07daa1fae0678d89</span></p>
+<p>Sender: <span class="mono">GA7HKE5T7DTDVQ26NFRCFJPD2YILZY77R6GQIK4MNW3HYXJP4EHYYHCX</span></p>
+<p>Tx: <a href="https://stellar.expert/explorer/testnet/tx/882a5b3365ccfc831ff251fe3e0793c7c5b026e4119ca5f646ec0aa5ee62c6e6">882a5b3365ccfc831ff251fe3e0793c7c5b026e4119ca5f646ec0aa5ee62c6e6</a>
+(ledger 6248453, fee 300 stroops)</p>
+<p>Live Horizon re-check: <span id="live">checking…</span></p>
+</div>
+<script>
+const TX = "882a5b3365ccfc831ff251fe3e0793c7c5b026e4119ca5f646ec0aa5ee62c6e6";
+const PLAN_HASH = "169f9204136d365a30cd606fce2ffbcaaed12249dde7f84d07daa1fae0678d89";
+fetch("https://horizon-testnet.stellar.org/transactions/" + TX).then(r => r.json()).then(tx => {
+  const raw = atob(tx.memo);
+  const hex = [...raw].map(c => c.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+  const ok = tx.successful && tx.memo_type === "hash" && hex === PLAN_HASH;
+  document.getElementById("live").innerHTML = ok
+    ? "<span class='ok'>OK — Horizon confirms tx success and memo hash = plan hash</span>"
+    : "MISMATCH — do not trust this page";
+}).catch(e => document.getElementById("live").textContent =
+  "Horizon unreachable right now (" + e + "); snapshot above was verified at build time.");
+</script>
+</body></html>
